@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Vocab Quiz 200 — Như Như</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0d0f14;
+    --surface: #161921;
+    --card: #1e2230;
+    --border: #2a2f40;
+    --accent: #6c63ff;
+    --accent2: #00d4aa;
+    --danger: #ff5c7a;
+    --gold: #ffc845;
+    --text: #e8eaf0;
+    --muted: #8890aa;
+    --radius: 14px;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 16px 60px;
+  }
+
+  /* ── HEADER ── */
+  .app-header {
+    width: 100%; max-width: 780px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 24px 0 16px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 28px;
+  }
+  .logo { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 800; }
+  .logo span { color: var(--accent); }
+  .tagline { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .total-badge {
+    background: var(--card); border: 1px solid var(--border);
+    padding: 6px 14px; border-radius: 20px;
+    font-size: 13px; font-weight: 600; color: var(--gold);
+  }
+
+  /* ── SCREENS ── */
+  .screen { width: 100%; max-width: 780px; display: none; }
+  .screen.active { display: block; }
+
+  /* ── HOME ── */
+  .home-hero {
+    text-align: center;
+    padding: 48px 24px 40px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    margin-bottom: 24px;
+    position: relative; overflow: hidden;
+  }
+  .home-hero::before {
+    content: '';
+    position: absolute; top: -60px; left: 50%; transform: translateX(-50%);
+    width: 300px; height: 300px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(108,99,255,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-emoji { font-size: 56px; margin-bottom: 16px; display: block; }
+  .hero-title { font-family: 'Syne', sans-serif; font-size: 32px; font-weight: 800; line-height: 1.1; margin-bottom: 10px; }
+  .hero-title em { font-style: normal; color: var(--accent); }
+  .hero-sub { color: var(--muted); font-size: 15px; line-height: 1.6; max-width: 440px; margin: 0 auto 28px; }
+
+  .rounds-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px;
+    margin-bottom: 32px;
+  }
+  .round-btn {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px 8px;
+    cursor: pointer; transition: all .2s;
+    text-align: center;
+  }
+  .round-btn:hover { border-color: var(--accent); background: rgba(108,99,255,.1); }
+  .round-btn.done { border-color: var(--accent2); background: rgba(0,212,170,.08); }
+  .round-btn.done .rb-num { color: var(--accent2); }
+  .round-btn.locked { opacity: .4; cursor: not-allowed; }
+  .rb-num { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; color: var(--accent); }
+  .rb-label { font-size: 10px; color: var(--muted); margin-top: 2px; }
+  .rb-score { font-size: 11px; color: var(--accent2); font-weight: 600; margin-top: 3px; }
+
+  .start-all-btn {
+    display: block; width: 100%; max-width: 300px; margin: 0 auto;
+    background: linear-gradient(135deg, var(--accent), #9c8fff);
+    color: white; border: none; border-radius: 50px;
+    padding: 16px 32px; font-size: 16px; font-weight: 700;
+    cursor: pointer; transition: transform .15s, box-shadow .15s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .start-all-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(108,99,255,.4); }
+
+  /* stats row */
+  .stats-row {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    margin-bottom: 24px;
+  }
+  .stat-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 18px 16px; text-align: center;
+  }
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; }
+  .stat-num.green { color: var(--accent2); }
+  .stat-num.purple { color: var(--accent); }
+  .stat-num.gold { color: var(--gold); }
+  .stat-label { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+  /* ── QUIZ ── */
+  .quiz-topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 24px;
+  }
+  .back-btn {
+    background: var(--card); border: 1px solid var(--border);
+    color: var(--text); padding: 8px 16px; border-radius: 8px;
+    cursor: pointer; font-size: 13px; font-family: 'DM Sans', sans-serif;
+    transition: border-color .15s;
+  }
+  .back-btn:hover { border-color: var(--accent); }
+
+  .round-label { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 800; }
+  .round-label span { color: var(--accent); }
+
+  .progress-wrap {
+    display: flex; align-items: center; gap: 12px; flex: 1; margin: 0 20px;
+  }
+  .progress-bar {
+    flex: 1; height: 6px; background: var(--card); border-radius: 3px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 3px; transition: width .4s ease;
+  }
+  .q-counter { font-size: 13px; color: var(--muted); white-space: nowrap; }
+
+  /* SCORE live */
+  .live-score {
+    font-size: 13px; font-weight: 700;
+    background: var(--card); border: 1px solid var(--border);
+    padding: 6px 14px; border-radius: 20px;
+  }
+  .live-score .s-correct { color: var(--accent2); }
+  .live-score .s-wrong { color: var(--danger); }
+
+  /* LOADING */
+  .loading-box {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 20px; padding: 60px 40px; text-align: center;
+  }
+  .spinner {
+    width: 48px; height: 48px; border-radius: 50%;
+    border: 3px solid var(--border); border-top-color: var(--accent);
+    animation: spin .8s linear infinite; margin: 0 auto 20px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading-title { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 800; margin-bottom: 8px; }
+  .loading-sub { color: var(--muted); font-size: 14px; }
+
+  /* QUESTION CARD */
+  .q-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 20px; padding: 32px 28px 28px;
+    margin-bottom: 16px;
+    animation: fadeUp .3s ease;
+  }
+  @keyframes fadeUp { from { opacity:0; transform: translateY(12px); } to { opacity:1; transform:translateY(0); } }
+
+  .q-type-badge {
+    display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .08em;
+    text-transform: uppercase; padding: 3px 10px; border-radius: 4px; margin-bottom: 14px;
+  }
+  .q-type-badge.def { background: rgba(108,99,255,.15); color: var(--accent); }
+
+  .q-topic {
+    font-size: 11px; color: var(--muted); margin-bottom: 8px;
+    text-transform: uppercase; letter-spacing: .06em;
+  }
+
+  .q-text {
+    font-size: 19px; font-weight: 600; line-height: 1.5; color: var(--text);
+    margin-bottom: 28px;
+  }
+  .q-text .highlight { color: var(--gold); font-style: italic; }
+
+  .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 500px) { .options-grid { grid-template-columns: 1fr; } }
+
+  .opt-btn {
+    background: var(--card); border: 2px solid var(--border);
+    border-radius: 12px; padding: 16px 18px;
+    cursor: pointer; text-align: left; transition: all .18s;
+    font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 500;
+    color: var(--text); display: flex; align-items: center; gap: 12px;
+    position: relative;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: rgba(108,99,255,.08); }
+  .opt-btn:disabled { cursor: default; }
+  .opt-btn.correct { border-color: var(--accent2) !important; background: rgba(0,212,170,.1) !important; color: var(--accent2); }
+  .opt-btn.wrong { border-color: var(--danger) !important; background: rgba(255,92,122,.1) !important; color: var(--danger); }
+
+  .opt-letter {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--border); display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; flex-shrink: 0; transition: background .15s;
+  }
+  .opt-btn.correct .opt-letter { background: var(--accent2); color: #000; }
+  .opt-btn.wrong .opt-letter { background: var(--danger); color: #fff; }
+
+  .feedback-box {
+    background: var(--card); border-radius: 12px; padding: 16px 18px;
+    margin-top: 16px; border-left: 3px solid var(--accent2);
+    font-size: 14px; line-height: 1.6; color: var(--muted);
+    animation: fadeUp .25s ease;
+    display: none;
+  }
+  .feedback-box.show { display: block; }
+  .feedback-box.wrong-fb { border-left-color: var(--danger); }
+  .feedback-box strong { color: var(--text); }
+
+  .next-btn {
+    display: block; width: 100%;
+    background: linear-gradient(135deg, var(--accent), #9c8fff);
+    color: white; border: none; border-radius: 12px;
+    padding: 16px; font-size: 15px; font-weight: 700;
+    cursor: pointer; margin-top: 14px;
+    font-family: 'DM Sans', sans-serif; transition: opacity .15s;
+    display: none;
+  }
+  .next-btn.show { display: block; }
+  .next-btn:hover { opacity: .9; }
+
+  /* ── ROUND RESULT ── */
+  .result-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 20px; padding: 44px 32px;
+    text-align: center;
+  }
+  .result-emoji { font-size: 64px; margin-bottom: 16px; display: block; }
+  .result-title { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; margin-bottom: 8px; }
+  .result-score-big {
+    font-family: 'Syne', sans-serif; font-size: 56px; font-weight: 800;
+    color: var(--accent2); margin: 16px 0 4px;
+  }
+  .result-score-label { color: var(--muted); font-size: 14px; margin-bottom: 32px; }
+
+  .result-breakdown {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 32px;
+  }
+  .rb-item {
+    background: var(--card); border-radius: 12px; padding: 16px;
+  }
+  .rb-val { font-family: 'Syne', sans-serif; font-size: 24px; font-weight: 800; }
+  .rb-val.g { color: var(--accent2); }
+  .rb-val.r { color: var(--danger); }
+  .rb-lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  .review-list { text-align: left; margin-bottom: 28px; }
+  .review-title { font-weight: 700; font-size: 14px; color: var(--danger); margin-bottom: 10px; }
+  .review-item {
+    background: rgba(255,92,122,.06); border: 1px solid rgba(255,92,122,.2);
+    border-radius: 10px; padding: 12px 14px; margin-bottom: 8px; font-size: 13px;
+  }
+  .review-item strong { color: var(--gold); }
+  .review-item .ri-answer { color: var(--accent2); font-weight: 600; margin-top: 4px; }
+
+  .result-btns { display: flex; gap: 12px; }
+  .btn-secondary {
+    flex: 1; background: var(--card); border: 1px solid var(--border);
+    color: var(--text); border-radius: 12px; padding: 15px;
+    font-size: 14px; font-weight: 700; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; transition: border-color .15s;
+  }
+  .btn-secondary:hover { border-color: var(--accent); }
+  .btn-primary {
+    flex: 1;
+    background: linear-gradient(135deg, var(--accent), #9c8fff);
+    color: white; border: none; border-radius: 12px; padding: 15px;
+    font-size: 14px; font-weight: 700; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; transition: opacity .15s;
+  }
+  .btn-primary:hover { opacity: .9; }
+
+  /* ── FINAL RESULT ── */
+  .final-stars { font-size: 40px; margin: 8px 0 16px; }
+  .medal-row { display: flex; gap: 10px; justify-content: center; margin-bottom: 20px; }
+  .medal {
+    padding: 6px 16px; border-radius: 20px; font-size: 13px; font-weight: 700;
+  }
+  .medal.gold { background: rgba(255,200,69,.15); color: var(--gold); border: 1px solid rgba(255,200,69,.3); }
+  .medal.silver { background: rgba(200,200,220,.1); color: #c8c8dc; border: 1px solid rgba(200,200,220,.2); }
+
+  /* word detail card after answer */
+  .word-detail {
+    display: flex; align-items: flex-start; gap: 14px;
+    background: var(--card); border-radius: 12px;
+    padding: 14px 16px; margin-top: 12px;
+    border: 1px solid var(--border);
+    animation: fadeUp .25s ease;
+  }
+  .wd-left { flex: 1; }
+  .wd-word {
+    font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 800;
+    color: var(--text); line-height: 1;
+  }
+  .wd-ipa {
+    font-size: 13px; color: var(--accent); margin-top: 3px; font-style: italic;
+    letter-spacing: .03em;
+  }
+  .wd-vi {
+    display: inline-block; margin-top: 6px;
+    background: rgba(255,200,69,.12); border: 1px solid rgba(255,200,69,.25);
+    color: var(--gold); font-size: 13px; font-weight: 700;
+    padding: 3px 10px; border-radius: 6px;
+  }
+  .wd-pos {
+    display: inline-block; margin-left: 6px;
+    background: rgba(108,99,255,.15); color: var(--accent);
+    font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px;
+    vertical-align: middle;
+  }
+  .wd-note { font-size: 13px; color: var(--muted); margin-top: 8px; line-height: 1.5; }
+  .wd-note strong { color: var(--text); }
+
+  /* error */
+  .err-box {
+    background: rgba(255,92,122,.08); border: 1px solid rgba(255,92,122,.3);
+    border-radius: 12px; padding: 20px; text-align: center; color: var(--muted); font-size: 14px;
+  }
+</style>
+</head>
+<body>
+
+<!-- HOME -->
+<div class="app-header">
+  <div>
+    <div class="logo">IELTS <span>Quiz</span></div>
+    <div class="tagline">Như Như · Band 7.5 Target</div>
+  </div>
+  <div class="total-badge" id="totalBadge">0 / 200 câu</div>
+</div>
+
+<div id="homeScreen" class="screen active">
+  <div class="home-hero">
+    <span class="hero-emoji">🧠</span>
+    <div class="hero-title">200 Câu Trắc Nghiệm<br><em>Từ Vựng IELTS</em></div>
+    <div class="hero-sub">10 vòng × 20 câu — Chọn đúng nghĩa (Definition → Word)<br>AI tạo câu hỏi từ toàn bộ từ vựng Sheets #1–11</div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-num purple" id="statDone">0</div>
+      <div class="stat-label">Vòng đã làm</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num green" id="statCorrect">0</div>
+      <div class="stat-label">Câu đúng</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num gold" id="statPct">—</div>
+      <div class="stat-label">Tỉ lệ đúng</div>
+    </div>
+  </div>
+
+  <div class="rounds-grid" id="roundsGrid"></div>
+  <button class="start-all-btn" id="startNextBtn">▶ Bắt đầu vòng tiếp theo</button>
+</div>
+
+<!-- QUIZ -->
+<div id="quizScreen" class="screen">
+  <div class="quiz-topbar">
+    <button class="back-btn" onclick="goHome()">← Về trang chủ</button>
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+      <div class="q-counter" id="qCounter">0/20</div>
+    </div>
+    <div class="round-label">Vòng <span id="roundNum">1</span></div>
+  </div>
+  <div class="live-score" style="margin-bottom:16px;display:inline-block">
+    ✅ <span class="s-correct" id="liveCorrect">0</span> &nbsp;
+    ❌ <span class="s-wrong" id="liveWrong">0</span>
+  </div>
+  <div id="quizContent"></div>
+</div>
+
+<!-- RESULT -->
+<div id="resultScreen" class="screen"></div>
+
+<script>
+// ════════════════════════════════════════════════════════
+// VOCABULARY DATA — All sheets
+// ════════════════════════════════════════════════════════
+const VOCAB = [
+  // SHEET 1 - TIME
+  {w:"Era",pos:"n",ipa:"/ˈɪə.rə/",vi:"kỷ nguyên, thời đại",def:"A long and distinct period of history",ex:"We are living in the era of technology.",topic:"Time & Sequence"},
+  {w:"Epoch",pos:"n",ipa:"/ˈiː.pɒk/",vi:"thời kỳ, giai đoạn lịch sử",def:"A period of time in history marked by notable events",ex:"The industrial revolution was a new epoch.",topic:"Time & Sequence"},
+  {w:"Coincide",pos:"v",ipa:"/ˌkəʊ.ɪnˈsaɪd/",vi:"trùng hợp, xảy ra đồng thời",def:"Occur at or during the same time",ex:"The festival coincided with my exam week.",topic:"Time & Sequence"},
+  {w:"Simultaneous",pos:"adj",ipa:"/ˌsɪm.əlˈteɪ.ni.əs/",vi:"đồng thời, xảy ra cùng lúc",def:"Happening, existing, or done at the same time",ex:"Simultaneous translation was provided.",topic:"Time & Sequence"},
+  {w:"Constrain",pos:"v",ipa:"/kənˈstreɪn/",vi:"hạn chế, ràng buộc",def:"Severely restrict the scope or extent of something",ex:"Financial constraints limited our options.",topic:"Time & Sequence"},
+  {w:"Timely",pos:"adj",ipa:"/ˈtaɪm.li/",vi:"đúng lúc, kịp thời",def:"Done or occurring at a favorable or useful time",ex:"A timely reminder helped me avoid mistakes.",topic:"Time & Sequence"},
+  {w:"Eternal",pos:"adj",ipa:"/ɪˈtɜː.nəl/",vi:"vĩnh cửu, bất diệt",def:"Lasting or existing forever; without end or beginning",ex:"The eternal debate continues today.",topic:"Time & Sequence"},
+  {w:"Medieval",pos:"adj",ipa:"/ˌmed.iˈiː.vəl/",vi:"thuộc thời Trung Cổ",def:"Relating to the Middle Ages in European history",ex:"Medieval castles are found across Europe.",topic:"Time & Sequence"},
+  {w:"Prospective",pos:"adj",ipa:"/prəˈspek.tɪv/",vi:"tiềm năng, tương lai, triển vọng",def:"Expected or likely to happen in the future; potential",ex:"Prospective buyers visited the new property.",topic:"Time & Sequence"},
+  {w:"Continual",pos:"adj",ipa:"/kənˈtɪn.ju.əl/",vi:"liên tục, lặp đi lặp lại",def:"Forming a sequence of repeated actions; persistent",ex:"Continual complaints forced policy changes.",topic:"Time & Sequence"},
+  {w:"Dawn",pos:"n",ipa:"/dɔːn/",vi:"bình minh; sự khởi đầu",def:"The beginning of a phenomenon or period of time",ex:"At the dawn of civilization, humans formed groups.",topic:"Time & Sequence"},
+  {w:"Impose",pos:"v",ipa:"/ɪmˈpəʊz/",vi:"áp đặt, cưỡng ép",def:"Force something unwelcome to be accepted or put in place",ex:"The government imposed new travel restrictions.",topic:"Time & Sequence"},
+  // SHEET 2-3 - FASHION
+  {w:"Gaze",pos:"v",ipa:"/ɡeɪz/",vi:"nhìn chằm chằm, nhìn đăm đăm",def:"Look steadily and intently at something for a long time",ex:"She gazed at the jewels in the window display.",topic:"Fashion & Appearance"},
+  {w:"Magnificent",pos:"adj",ipa:"/mæɡˈnɪf.ɪ.sənt/",vi:"tráng lệ, hùng vĩ, tuyệt đẹp",def:"Impressively beautiful, elaborate, or extravagant",ex:"The model wore a magnificent gown at the gala.",topic:"Fashion & Appearance"},
+  {w:"Elegant",pos:"adj",ipa:"/ˈel.ɪ.ɡənt/",vi:"thanh lịch, tao nhã",def:"Pleasingly graceful and stylish in appearance or manner",ex:"She looked elegant in her silk dress.",topic:"Fashion & Appearance"},
+  {w:"Distinctive",pos:"adj",ipa:"/dɪˈstɪŋk.tɪv/",vi:"đặc trưng, nổi bật, độc đáo",def:"Characteristic of one particular person or thing; unique",ex:"Her distinctive style made her recognizable.",topic:"Fashion & Appearance"},
+  {w:"Differentiate",pos:"v",ipa:"/ˌdɪf.əˈren.ʃi.eɪt/",vi:"phân biệt, nhận ra sự khác nhau",def:"Recognize or ascertain what makes someone or something different",ex:"It is hard to differentiate genuine leather from fake.",topic:"Fashion & Appearance"},
+  {w:"Distinguish",pos:"v",ipa:"/dɪˈstɪŋ.ɡwɪʃ/",vi:"phân biệt, nhận ra",def:"Recognize or treat as different from others",ex:"Her red coat distinguished her in the crowd.",topic:"Fashion & Appearance"},
+  {w:"Elaborate",pos:"adj",ipa:"/ɪˈlæb.ər.ət/",vi:"cầu kỳ, tinh xảo, tỉ mỉ",def:"Involving many carefully arranged parts; detailed and complex",ex:"The wedding dress had elaborate embroidery.",topic:"Fashion & Appearance"},
+  {w:"Adorn",pos:"v",ipa:"/əˈdɔːn/",vi:"trang trí, tô điểm",def:"Make more beautiful or attractive by adding decorations",ex:"The necklace adorned her neck perfectly.",topic:"Fashion & Appearance"},
+  {w:"Authentic",pos:"adj",ipa:"/ɔːˈθen.tɪk/",vi:"xác thực, chính hãng, thật",def:"Of undisputed origin; genuine and not a copy",ex:"This is an authentic silk scarf from Vietnam.",topic:"Fashion & Appearance"},
+  {w:"Sleek",pos:"adj",ipa:"/sliːk/",vi:"bóng mượt, gọn gàng, trơn tru",def:"Smooth and glossy in appearance; attractively streamlined",ex:"The model's sleek hair complemented the outfit.",topic:"Fashion & Appearance"},
+  {w:"Luxurious",pos:"adj",ipa:"/lʌɡˈʒʊə.ri.əs/",vi:"xa xỉ, sang trọng",def:"Extremely comfortable and expensive; of high quality",ex:"The boutique sold luxurious cashmere coats.",topic:"Fashion & Appearance"},
+  {w:"Transformation",pos:"n",ipa:"/ˌtræns.fəˈmeɪ.ʃən/",vi:"sự biến đổi, thay đổi hoàn toàn",def:"A thorough or dramatic change in form, appearance, or character",ex:"The stylist achieved a complete transformation.",topic:"Fashion & Appearance"},
+  // SHEET 4 - HEALTH
+  {w:"Deficiency",pos:"n",ipa:"/dɪˈfɪʃ.ən.si/",vi:"sự thiếu hụt, sự không đủ",def:"A lack or shortage of something essential to health",ex:"Iron deficiency causes fatigue and weakness.",topic:"Health & Medical"},
+  {w:"Correlate",pos:"v",ipa:"/ˈkɒr.ə.leɪt/",vi:"có mối tương quan, liên hệ",def:"Have a mutual relationship or connection with something",ex:"Exercise correlates with better mental health.",topic:"Health & Medical"},
+  {w:"Circulate",pos:"v",ipa:"/ˈsɜː.kjʊ.leɪt/",vi:"lưu thông, tuần hoàn",def:"Move continuously through a system without stopping",ex:"Blood circulates through the body via the heart.",topic:"Health & Medical"},
+  {w:"Diagnose",pos:"v",ipa:"/ˌdaɪ.əɡˈnəʊz/",vi:"chẩn đoán (bệnh)",def:"Identify the nature of an illness by examination",ex:"The doctor diagnosed her with type 2 diabetes.",topic:"Health & Medical"},
+  {w:"Deteriorate",pos:"v",ipa:"/dɪˈtɪə.ri.ə.reɪt/",vi:"xấu đi, suy giảm, tệ hơn",def:"Become progressively worse over time",ex:"His condition deteriorated rapidly without treatment.",topic:"Health & Medical"},
+  {w:"Conscious",pos:"adj",ipa:"/ˈkɒn.ʃəs/",vi:"có ý thức, tỉnh táo",def:"Aware of and responding to one's surroundings",ex:"The patient remained conscious throughout surgery.",topic:"Health & Medical"},
+  {w:"Donation",pos:"n",ipa:"/dəʊˈneɪ.ʃən/",vi:"sự hiến tặng, quyên góp",def:"The action of giving something for a good cause, especially organs",ex:"Organ donation saves thousands of lives annually.",topic:"Health & Medical"},
+  {w:"Delicate",pos:"adj",ipa:"/ˈdel.ɪ.kət/",vi:"tinh tế, nhạy cảm, đòi hỏi sự khéo léo",def:"Requiring sensitive or careful handling due to complexity",ex:"The surgeon performed a delicate operation.",topic:"Health & Medical"},
+  {w:"Complication",pos:"n",ipa:"/ˌkɒm.plɪˈkeɪ.ʃən/",vi:"biến chứng, sự phức tạp",def:"A secondary disease or condition aggravating a pre-existing one",ex:"Pneumonia is a common complication of the flu.",topic:"Health & Medical"},
+  {w:"Discharge",pos:"v",ipa:"/dɪsˈtʃɑːdʒ/",vi:"xuất viện; tiết ra",def:"Allow or tell a patient to leave hospital after treatment",ex:"The patient was discharged after three days.",topic:"Health & Medical"},
+  {w:"Well-being",pos:"n",ipa:"/ˌwel.ˈbiː.ɪŋ/",vi:"sức khỏe, sự an lành",def:"The state of being comfortable, healthy, or happy",ex:"Regular exercise improves overall well-being.",topic:"Health & Medical"},
+  {w:"Physician",pos:"n",ipa:"/fɪˈzɪʃ.ən/",vi:"bác sĩ, thầy thuốc",def:"A person qualified to practise medicine; a doctor",ex:"Her personal physician prescribed new medication.",topic:"Health & Medical"},
+  {w:"Adhere",pos:"v",ipa:"/ədˈhɪər/",vi:"tuân thủ, bám chặt vào",def:"Believe in and follow the practices of a rule or plan",ex:"Patients must adhere strictly to treatment plans.",topic:"Health & Medical"},
+  // SHEET 5-6 - DISEASE
+  {w:"Contagious",pos:"adj",ipa:"/kənˈteɪ.dʒəs/",vi:"lây lan, truyền nhiễm",def:"Able to be transmitted from one person to another by contact",ex:"COVID-19 is highly contagious in enclosed spaces.",topic:"Disease & Pandemic"},
+  {w:"Epidemic",pos:"n",ipa:"/ˌep.ɪˈdem.ɪk/",vi:"dịch bệnh (phạm vi khu vực)",def:"A widespread occurrence of a disease in a community at a particular time",ex:"An epidemic of influenza swept through the city.",topic:"Disease & Pandemic"},
+  {w:"Pandemic",pos:"n",ipa:"/pænˈdem.ɪk/",vi:"đại dịch (phạm vi toàn cầu)",def:"An epidemic occurring worldwide or over a very wide area",ex:"The 2020 pandemic changed how we work and live.",topic:"Disease & Pandemic"},
+  {w:"Transmit",pos:"v",ipa:"/trænzˈmɪt/",vi:"truyền (bệnh), lây",def:"Pass on a disease or infection to another person or organism",ex:"The virus is transmitted through respiratory droplets.",topic:"Disease & Pandemic"},
+  {w:"Immunity",pos:"n",ipa:"/ɪˈmjuː.nɪ.ti/",vi:"khả năng miễn dịch",def:"The ability of an organism to resist a particular infection",ex:"Vaccines help build immunity against diseases.",topic:"Disease & Pandemic"},
+  {w:"Vulnerable",pos:"adj",ipa:"/ˈvʌl.nər.ə.bəl/",vi:"dễ bị tổn thương, dễ bị ảnh hưởng",def:"Exposed to the possibility of being harmed; susceptible",ex:"Elderly people are more vulnerable to serious illness.",topic:"Disease & Pandemic"},
+  {w:"Mortality",pos:"n",ipa:"/mɔːˈtæl.ɪ.ti/",vi:"tỷ lệ tử vong; sự hữu tử",def:"The number of deaths in a given area or period; death rate",ex:"The mortality rate of the disease was alarming.",topic:"Disease & Pandemic"},
+  {w:"Malignant",pos:"adj",ipa:"/məˈlɪɡ.nənt/",vi:"ác tính (khối u); nguy hiểm",def:"Tending to invade normal tissue and recur after removal; cancerous",ex:"The tumor was identified as malignant.",topic:"Disease & Pandemic"},
+  {w:"Benign",pos:"adj",ipa:"/bɪˈnaɪn/",vi:"lành tính; không nguy hiểm",def:"Not harmful in effect; not cancerous",ex:"Fortunately, the lump turned out to be benign.",topic:"Disease & Pandemic"},
+  {w:"Prognosis",pos:"n",ipa:"/prɒɡˈnəʊ.sɪs/",vi:"tiên lượng bệnh",def:"A forecast of the likely outcome of a disease or treatment",ex:"The prognosis for early-stage cancer is good.",topic:"Disease & Pandemic"},
+  {w:"Remission",pos:"n",ipa:"/rɪˈmɪʃ.ən/",vi:"sự thuyên giảm, lui bệnh",def:"A temporary recovery from or diminishment of a disease",ex:"The cancer went into full remission after treatment.",topic:"Disease & Pandemic"},
+  {w:"Terminal",pos:"adj",ipa:"/ˈtɜː.mɪ.nəl/",vi:"giai đoạn cuối, không thể chữa",def:"Of a disease predicted to lead to death; incurable",ex:"He was diagnosed with a terminal illness at 45.",topic:"Disease & Pandemic"},
+  // SHEET 7 - ADDICTION
+  {w:"Addiction",pos:"n",ipa:"/əˈdɪk.ʃən/",vi:"sự nghiện ngập, lệ thuộc",def:"The condition of being dependent on a substance or activity",ex:"Nicotine addiction is extremely difficult to overcome.",topic:"Addiction & Social"},
+  {w:"Adverse",pos:"adj",ipa:"/ˈæd.vɜːs/",vi:"bất lợi, có hại",def:"Preventing success or development; harmful in effect",ex:"Smoking has adverse effects on lung capacity.",topic:"Addiction & Social"},
+  {w:"Considerable",pos:"adj",ipa:"/kənˈsɪd.ər.ə.bəl/",vi:"đáng kể, khá lớn",def:"Notably large in size, extent, or importance",ex:"Smoking causes considerable damage to the cardiovascular system.",topic:"Addiction & Social"},
+  {w:"Excess",pos:"n",ipa:"/ɪkˈses/",vi:"sự thừa thãi, quá mức",def:"An amount of something more than is necessary or desirable",ex:"Excess alcohol consumption leads to liver disease.",topic:"Addiction & Social"},
+  {w:"Exposure",pos:"n",ipa:"/ɪkˈspəʊ.ʒər/",vi:"sự tiếp xúc (với chất độc hại)",def:"The state of being exposed to contact with something harmful",ex:"Long-term exposure to tobacco smoke causes cancer.",topic:"Addiction & Social"},
+  {w:"Weaken",pos:"v",ipa:"/ˈwiː.kən/",vi:"làm yếu đi, suy yếu",def:"Make or become less strong or powerful",ex:"Alcohol weakens the immune system over time.",topic:"Addiction & Social"},
+  {w:"Anxiety",pos:"n",ipa:"/æŋˈzaɪ.ə.ti/",vi:"lo âu, lo lắng",def:"A feeling of worry and nervousness about an uncertain outcome",ex:"Quitting smoking can temporarily increase anxiety.",topic:"Addiction & Social"},
+  {w:"Relieve",pos:"v",ipa:"/rɪˈliːv/",vi:"giảm nhẹ, giải tỏa",def:"Cause pain, distress, or difficulty to become less severe",ex:"Exercise helps relieve stress and anxiety naturally.",topic:"Addiction & Social"},
+  {w:"Forbid",pos:"v",ipa:"/fəˈbɪd/",vi:"cấm, không cho phép",def:"Refuse to allow something; prohibit by law or rule",ex:"Many countries forbid smoking in public spaces.",topic:"Addiction & Social"},
+  {w:"Hazard",pos:"n",ipa:"/ˈhæz.əd/",vi:"mối nguy hiểm, rủi ro",def:"A danger or risk to health or safety",ex:"Passive smoking poses a serious health hazard.",topic:"Addiction & Social"},
+  {w:"Terminate",pos:"v",ipa:"/ˈtɜː.mɪ.neɪt/",vi:"chấm dứt, kết thúc",def:"Bring something to an end; cause to come to a conclusion",ex:"The pregnancy was terminated on medical grounds.",topic:"Addiction & Social"},
+  {w:"Medication",pos:"n",ipa:"/ˌmed.ɪˈkeɪ.ʃən/",vi:"thuốc, dược phẩm",def:"A substance used for medical treatment of a condition",ex:"She was prescribed medication to manage withdrawal.",topic:"Addiction & Social"},
+  // SHEET 8 - PSYCHOLOGY
+  {w:"Psychological",pos:"adj",ipa:"/ˌsaɪ.kəˈlɒdʒ.ɪ.kəl/",vi:"thuộc tâm lý, tâm lý học",def:"Of, affecting, or arising in the mind; mental",ex:"Chronic stress has severe psychological consequences.",topic:"Psychology & Stress"},
+  {w:"Beneficial",pos:"adj",ipa:"/ˌben.ɪˈfɪʃ.əl/",vi:"có lợi, có ích",def:"Resulting in good; having a favorable effect",ex:"Regular meditation is beneficial for mental wellbeing.",topic:"Psychology & Stress"},
+  {w:"Trigger",pos:"v",ipa:"/ˈtrɪɡ.ər/",vi:"kích hoạt, gây ra",def:"Cause an event or situation to happen; act as a stimulus",ex:"Stress can trigger depression in vulnerable individuals.",topic:"Psychology & Stress"},
+  {w:"Disorder",pos:"n",ipa:"/dɪsˈɔː.dər/",vi:"rối loạn (tâm lý hoặc thể chất)",def:"A disruption to normal physical or mental functions",ex:"PTSD is a disorder affecting many veterans.",topic:"Psychology & Stress"},
+  {w:"Intensify",pos:"v",ipa:"/ɪnˈten.sɪ.faɪ/",vi:"tăng cường, trở nên mãnh liệt hơn",def:"Become or make more intense, extreme, or severe",ex:"Work pressure intensified after the promotion.",topic:"Psychology & Stress"},
+  {w:"Acute",pos:"adj",ipa:"/əˈkjuːt/",vi:"cấp tính; nghiêm trọng, dữ dội",def:"Present to a severe degree; sharp and intense but typically brief",ex:"Acute stress can impair cognitive performance.",topic:"Psychology & Stress"},
+  {w:"Accelerate",pos:"v",ipa:"/əkˈsel.ər.eɪt/",vi:"tăng tốc, đẩy nhanh",def:"Increase in rate, amount, or extent; make something happen faster",ex:"Chronic stress can accelerate the aging process.",topic:"Psychology & Stress"},
+  {w:"Deprive",pos:"v",ipa:"/dɪˈpraɪv/",vi:"tước đoạt, không cho hưởng",def:"Prevent a person from having or using something they need",ex:"Sleep deprivation impairs decision-making ability.",topic:"Psychology & Stress"},
+  {w:"Chronic",pos:"adj",ipa:"/ˈkrɒn.ɪk/",vi:"mãn tính, kéo dài",def:"Persisting for a long time; constantly recurring over time",ex:"Chronic stress leads to burnout and health problems.",topic:"Psychology & Stress"},
+  {w:"Depression",pos:"n",ipa:"/dɪˈpreʃ.ən/",vi:"trầm cảm; suy thoái",def:"A mental condition marked by persistent low mood and lack of energy",ex:"Clinical depression requires professional treatment.",topic:"Psychology & Stress"},
+  {w:"Pulse",pos:"n",ipa:"/pʌls/",vi:"mạch đập, nhịp tim",def:"The rhythmical throbbing of arteries as blood is pumped by the heart",ex:"Her pulse rate increased dramatically under pressure.",topic:"Psychology & Stress"},
+  // SHEET 9 - BRAIN
+  {w:"Concussion",pos:"n",ipa:"/kənˈkʌʃ.ən/",vi:"chấn động não",def:"A temporary unconsciousness or confusion from a blow to the head",ex:"The athlete suffered a concussion during the match.",topic:"Brain & Organ Donation"},
+  {w:"Impair",pos:"v",ipa:"/ɪmˈpeər/",vi:"làm suy giảm, làm tổn hại",def:"Weaken or damage especially a human faculty or function",ex:"Brain injury can permanently impair cognitive functions.",topic:"Brain & Organ Donation"},
+  {w:"Cognitive",pos:"adj",ipa:"/ˈkɒɡ.nɪ.tɪv/",vi:"thuộc nhận thức, tư duy",def:"Relating to cognition; the mental processes of acquiring knowledge",ex:"Cognitive decline is associated with Alzheimer's disease.",topic:"Brain & Organ Donation"},
+  {w:"Sustain",pos:"v",ipa:"/səˈsteɪn/",vi:"chịu đựng, gánh chịu (thương tích)",def:"Undergo or suffer an injury or loss",ex:"He sustained a serious head injury in the accident.",topic:"Brain & Organ Donation"},
+  {w:"Rehabilitate",pos:"v",ipa:"/ˌriː.həˈbɪl.ɪ.teɪt/",vi:"phục hồi chức năng",def:"Restore someone to health through training and therapy after illness",ex:"Physical therapy helps rehabilitate stroke patients.",topic:"Brain & Organ Donation"},
+  {w:"Consent",pos:"n",ipa:"/kənˈsent/",vi:"sự đồng ý, cho phép",def:"Permission given for something to happen; voluntary agreement",ex:"Patients must give informed consent before surgery.",topic:"Brain & Organ Donation"},
+  {w:"Recipient",pos:"n",ipa:"/rɪˈsɪp.i.ənt/",vi:"người nhận (tạng, quà, thư...)",def:"A person who receives something from another person or source",ex:"The heart transplant recipient recovered fully.",topic:"Brain & Organ Donation"},
+  {w:"Transplant",pos:"n",ipa:"/ˈtræns.plɑːnt/",vi:"ca ghép tạng; cấy ghép",def:"A medical operation to transfer living tissue or an organ to a patient",ex:"Kidney transplants have saved millions of lives.",topic:"Brain & Organ Donation"},
+  {w:"Neurological",pos:"adj",ipa:"/ˌnjʊə.rəˈlɒdʒ.ɪ.kəl/",vi:"thuộc thần kinh học",def:"Relating to the anatomy and disorders of the nervous system",ex:"He suffered permanent neurological damage from the stroke.",topic:"Brain & Organ Donation"},
+  {w:"Disability",pos:"n",ipa:"/ˌdɪs.əˈbɪl.ɪ.ti/",vi:"khuyết tật, tàn tật",def:"A physical or mental condition limiting a person's movements or activities",ex:"Society must better accommodate people with disabilities.",topic:"Brain & Organ Donation"},
+  {w:"Severity",pos:"n",ipa:"/sɪˈver.ɪ.ti/",vi:"mức độ nghiêm trọng",def:"The fact or condition of being extreme or intense in degree",ex:"The severity of the injury determined recovery time.",topic:"Brain & Organ Donation"},
+  // SHEET 10 - DIABETES
+  {w:"Insulin",pos:"n",ipa:"/ˈɪn.sjʊ.lɪn/",vi:"insulin (hormone điều tiết đường huyết)",def:"A hormone produced by the pancreas that regulates blood sugar",ex:"Diabetics must monitor their insulin levels carefully.",topic:"Diabetes & Body"},
+  {w:"Glucose",pos:"n",ipa:"/ˈɡluː.kəʊz/",vi:"glucose, đường đơn",def:"A simple sugar that is the primary energy source for the body",ex:"Glucose is absorbed into the bloodstream after eating.",topic:"Diabetes & Body"},
+  {w:"Regulate",pos:"v",ipa:"/ˈreɡ.jʊ.leɪt/",vi:"điều tiết, kiểm soát",def:"Control or maintain the rate or speed of a process in the body",ex:"The pancreas regulates blood sugar through insulin.",topic:"Diabetes & Body"},
+  {w:"Metabolic",pos:"adj",ipa:"/ˌmet.əˈbɒl.ɪk/",vi:"thuộc chuyển hóa (trao đổi chất)",def:"Relating to the chemical processes occurring within living organisms",ex:"Metabolic syndrome increases the risk of diabetes.",topic:"Diabetes & Body"},
+  {w:"Resistant",pos:"adj",ipa:"/rɪˈzɪs.tənt/",vi:"kháng (thuốc, insulin...)",def:"Not affected by something; having developed tolerance to a substance",ex:"Type 2 diabetics become resistant to insulin.",topic:"Diabetes & Body"},
+  {w:"Secrete",pos:"v",ipa:"/sɪˈkriːt/",vi:"tiết ra (chất từ tuyến hoặc tế bào)",def:"Of a cell or gland, produce and release a substance into the body",ex:"The pancreas secretes enzymes and insulin.",topic:"Diabetes & Body"},
+  {w:"Absorb",pos:"v",ipa:"/əbˈzɔːb/",vi:"hấp thụ, hấp thu",def:"Take in or soak up energy, liquid, or other substances",ex:"Carbohydrates are quickly absorbed into the bloodstream.",topic:"Diabetes & Body"},
+  {w:"Obesity",pos:"n",ipa:"/əʊˈbiː.sɪ.ti/",vi:"béo phì",def:"The condition of being very overweight with excess body fat",ex:"Obesity is a major risk factor for type 2 diabetes.",topic:"Diabetes & Body"},
+  {w:"Sedentary",pos:"adj",ipa:"/ˈsed.ən.tri/",vi:"ít vận động, ngồi nhiều",def:"Characterized by much sitting and little physical exercise",ex:"A sedentary lifestyle increases the risk of diabetes.",topic:"Diabetes & Body"},
+  {w:"Fluctuate",pos:"v",ipa:"/ˈflʌk.tʃu.eɪt/",vi:"dao động, lên xuống thất thường",def:"Rise and fall irregularly in number or amount over time",ex:"Blood sugar levels fluctuate throughout the day.",topic:"Diabetes & Body"},
+  // SHEET 11 - DISASTERS
+  {w:"Catastrophic",pos:"adj",ipa:"/ˌkæt.əˈstrɒf.ɪk/",vi:"thảm khốc, tàn phá",def:"Involving or causing sudden great damage, suffering, or harm",ex:"The earthquake had catastrophic consequences.",topic:"Accidents & Disasters"},
+  {w:"Devastate",pos:"v",ipa:"/ˈdev.ə.steɪt/",vi:"tàn phá, làm hoang tàn",def:"Cause severe and overwhelming destruction to an area",ex:"The tsunami devastated the coastal community.",topic:"Accidents & Disasters"},
+  {w:"Evacuate",pos:"v",ipa:"/ɪˈvæk.ju.eɪt/",vi:"sơ tán, di tản",def:"Remove people from a dangerous place to a safer location",ex:"Thousands were evacuated before the hurricane hit.",topic:"Accidents & Disasters"},
+  {w:"Casualty",pos:"n",ipa:"/ˈkæʒ.ju.əl.ti/",vi:"thương vong, nạn nhân",def:"A person killed or injured in an accident or natural disaster",ex:"The earthquake resulted in hundreds of casualties.",topic:"Accidents & Disasters"},
+  {w:"Magnitude",pos:"n",ipa:"/ˈmæɡ.nɪ.tjuːd/",vi:"độ lớn, cường độ (động đất)",def:"The great size or extent of something; the scale of an earthquake",ex:"The earthquake measured a magnitude of 7.8.",topic:"Accidents & Disasters"},
+  {w:"Debris",pos:"n",ipa:"/ˈdeb.riː/",vi:"đống đổ nát, mảnh vỡ",def:"Scattered pieces of rubbish or remains of something destroyed",ex:"Rescue workers searched the debris for survivors.",topic:"Accidents & Disasters"},
+  {w:"Aftermath",pos:"n",ipa:"/ˈɑːf.tə.mæθ/",vi:"hậu quả, dư chấn",def:"The consequences or after-effects following a significant unpleasant event",ex:"In the aftermath of the flood, many were homeless.",topic:"Accidents & Disasters"},
+  {w:"Fatality",pos:"n",ipa:"/fəˈtæl.ɪ.ti/",vi:"ca tử vong, thiệt mạng",def:"A death resulting from an accident, disaster, or other event",ex:"Road accidents result in thousands of fatalities yearly.",topic:"Accidents & Disasters"},
+  {w:"Submerge",pos:"v",ipa:"/səbˈmɜːdʒ/",vi:"nhấn chìm, ngập lụt",def:"Cause something or someone to go below the surface of water",ex:"Rising floodwaters submerged entire villages.",topic:"Accidents & Disasters"},
+  {w:"Resilience",pos:"n",ipa:"/rɪˈzɪl.i.əns/",vi:"khả năng phục hồi, sức bật",def:"The capacity to recover quickly from difficulties or trauma",ex:"Communities showed remarkable resilience after the storm.",topic:"Accidents & Disasters"},
+  {w:"Infrastructure",pos:"n",ipa:"/ˈɪn.frəˌstrʌk.tʃər/",vi:"cơ sở hạ tầng",def:"Basic physical and organizational structures needed for society to function",ex:"Earthquakes often cause damage to critical infrastructure.",topic:"Accidents & Disasters"},
+  {w:"Collide",pos:"v",ipa:"/kəˈlaɪd/",vi:"va chạm, đâm vào nhau",def:"Hit with force when moving; crash violently into something",ex:"Two vehicles collided at high speed at the intersection.",topic:"Accidents & Disasters"},
+  {w:"Fatigue",pos:"n",ipa:"/fəˈtiːɡ/",vi:"sự mệt mỏi, kiệt sức",def:"Extreme tiredness resulting from mental or physical exertion",ex:"Rescue workers suffered from fatigue after 48 hours.",topic:"Accidents & Disasters"},
+];
+
+// ════════════════════════════════════════════════════════
+// STATE
+// ════════════════════════════════════════════════════════
+const STATE = {
+  rounds: Array(10).fill(null).map(() => ({ done: false, score: 0, wrong: [] })),
+  currentRound: 0,
+  currentQ: 0,
+  questions: [],
+  correctCount: 0,
+  wrongCount: 0,
+  answered: false,
+};
+
+// ════════════════════════════════════════════════════════
+// GENERATE QUESTIONS FOR A ROUND (AI-powered via API)
+// ════════════════════════════════════════════════════════
+function shuffleArray(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+async function generateQuestionsAI(roundIndex) {
+  // Pick 20 words for this round — evenly distributed across topics
+  const allWords = shuffleArray(VOCAB);
+  const perRound = Math.ceil(VOCAB.length / 10);
+  const start = (roundIndex * perRound) % VOCAB.length;
+  let poolWords = [];
+  for (let i = 0; i < 20; i++) {
+    poolWords.push(allWords[(start + i) % VOCAB.length]);
+  }
+
+  const wordList = poolWords.map((v, i) =>
+    `${i+1}. Word: "${v.w}" (${v.pos}) | Topic: ${v.topic} | Definition: "${v.def}" | Example: "${v.ex}"`
+  ).join('\n');
+
+  // 3 distractor words per question from the pool
+  const distractorPool = allWords.filter(w => !poolWords.includes(w));
+
+  const prompt = `You are an IELTS vocabulary quiz generator. Create exactly 20 multiple-choice questions in JSON format.
+
+Each question: given the DEFINITION, the student picks the correct WORD from 4 options.
+
+Words to quiz:
+${wordList}
+
+Rules:
+- "question": show the definition + example sentence naturally, like: "Which word means: [definition]? Example: [example]"
+- "answer": the correct word
+- "options": array of exactly 4 words (correct + 3 plausible distractors from IELTS vocabulary — pick distractors that are related in topic or structure to make it challenging)
+- "explanation": 1 sentence explaining why the answer is correct + a collocation tip
+- "topic": the topic name
+
+Respond ONLY with valid JSON array, no markdown, no extra text:
+[{"question":"...","answer":"...","options":["...","...","...","..."],"explanation":"...","topic":"..."},...]`;
+
+  const response = await fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      model: "claude-sonnet-4-20250514",
+      max_tokens: 4000,
+      messages: [{ role: "user", content: prompt }]
+    })
+  });
+
+  if (!response.ok) throw new Error("API error " + response.status);
+  const data = await response.json();
+  const raw = data.content.map(c => c.text || "").join("");
+  const clean = raw.replace(/```json|```/g, "").trim();
+  const parsed = JSON.parse(clean);
+
+  // Shuffle options in each question
+  return parsed.map(q => ({
+    ...q,
+    options: shuffleArray(q.options)
+  }));
+}
+
+// Fallback: generate locally if API fails
+function generateQuestionsLocal(roundIndex) {
+  const all = shuffleArray(VOCAB);
+  const perRound = Math.ceil(VOCAB.length / 10);
+  const start = (roundIndex * perRound) % VOCAB.length;
+  const pool = [];
+  for (let i = 0; i < 20; i++) pool.push(all[(start + i) % VOCAB.length]);
+
+  return pool.map(word => {
+    const distractors = shuffleArray(VOCAB.filter(w => w.w !== word.w)).slice(0, 3);
+    const options = shuffleArray([word.w, ...distractors.map(d => d.w)]);
+    return {
+      question: `Which word means: "${word.def}"?\n\nExample: "${word.ex}"`,
+      answer: word.w,
+      options,
+      explanation: `Common collocation: "${word.w}" is often used in IELTS Writing & Speaking (${word.topic}).`,
+      topic: word.topic
+    };
+  });
+}
+
+// ════════════════════════════════════════════════════════
+// UI
+// ════════════════════════════════════════════════════════
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function updateHomeStats() {
+  const done = STATE.rounds.filter(r => r.done).length;
+  const totalCorrect = STATE.rounds.reduce((s, r) => s + r.score, 0);
+  const totalDone = done * 20;
+  document.getElementById('statDone').textContent = done;
+  document.getElementById('statCorrect').textContent = totalCorrect;
+  document.getElementById('statPct').textContent = totalDone > 0 ? Math.round(totalCorrect / totalDone * 100) + '%' : '—';
+  document.getElementById('totalBadge').textContent = totalCorrect + ' / 200 câu';
+}
+
+function renderRoundsGrid() {
+  const grid = document.getElementById('roundsGrid');
+  grid.innerHTML = STATE.rounds.map((r, i) => {
+    let cls = 'round-btn';
+    if (r.done) cls += ' done';
+    const score = r.done ? `<div class="rb-score">${r.score}/20</div>` : '';
+    const pct = r.done ? `${Math.round(r.score/20*100)}%` : (i === STATE.currentRound ? 'Tiếp theo' : '');
+    return `<div class="${cls}" onclick="startRound(${i})">
+      <div class="rb-num">${i+1}</div>
+      <div class="rb-label">${r.done ? '✓ Xong' : (i === STATE.currentRound ? '▶' : `V.${i+1}`)}</div>
+      ${score}
+    </div>`;
+  }).join('');
+
+  // Update start button
+  const nextRound = STATE.rounds.findIndex(r => !r.done);
+  const btn = document.getElementById('startNextBtn');
+  if (nextRound === -1) {
+    btn.textContent = '🎉 Đã hoàn thành 200 câu!';
+    btn.onclick = showFinalResult;
+  } else {
+    btn.textContent = `▶ Bắt đầu Vòng ${nextRound + 1}`;
+    btn.onclick = () => startRound(nextRound);
+  }
+}
+
+async function startRound(roundIndex) {
+  STATE.currentRound = roundIndex;
+  STATE.currentQ = 0;
+  STATE.correctCount = 0;
+  STATE.wrongCount = 0;
+  STATE.answered = false;
+
+  showScreen('quizScreen');
+  document.getElementById('roundNum').textContent = roundIndex + 1;
+
+  const content = document.getElementById('quizContent');
+  content.innerHTML = `<div class="loading-box">
+    <div class="spinner"></div>
+    <div class="loading-title">Đang tạo 20 câu hỏi...</div>
+    <div class="loading-sub">AI đang chọn từ vựng cho Vòng ${roundIndex + 1}</div>
+  </div>`;
+
+  updateProgress(0);
+
+  try {
+    STATE.questions = await generateQuestionsAI(roundIndex);
+  } catch (e) {
+    console.warn("AI failed, using local:", e);
+    STATE.questions = generateQuestionsLocal(roundIndex);
+  }
+
+  showQuestion();
+}
+
+function updateProgress(qIndex) {
+  const pct = (qIndex / 20) * 100;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('qCounter').textContent = qIndex + '/20';
+  document.getElementById('liveCorrect').textContent = STATE.correctCount;
+  document.getElementById('liveWrong').textContent = STATE.wrongCount;
+}
+
+function showQuestion() {
+  const q = STATE.questions[STATE.currentQ];
+  STATE.answered = false;
+  updateProgress(STATE.currentQ);
+
+  const letters = ['A', 'B', 'C', 'D'];
+  const opts = q.options.map((opt, i) =>
+    `<button class="opt-btn" onclick="selectAnswer(this, '${opt.replace(/'/g,"\\'")}', '${q.answer.replace(/'/g,"\\'")}', ${i})" id="opt${i}">
+      <span class="opt-letter">${letters[i]}</span>
+      <span>${opt}</span>
+    </button>`
+  ).join('');
+
+  document.getElementById('quizContent').innerHTML = `
+    <div class="q-card">
+      <div class="q-type-badge def">Definition → Word</div>
+      <div class="q-topic">📚 ${q.topic} · Câu ${STATE.currentQ + 1}/20</div>
+      <div class="q-text">${q.question.replace(/\n/g, '<br>')}</div>
+      <div class="options-grid">${opts}</div>
+      <div class="feedback-box" id="feedbackBox"></div>
+    </div>
+    <button class="next-btn" id="nextBtn" onclick="nextQuestion()">
+      ${STATE.currentQ < 19 ? 'Câu tiếp theo →' : 'Xem kết quả vòng này 🏆'}
+    </button>`;
+}
+
+function selectAnswer(btn, chosen, correct, idx) {
+  if (STATE.answered) return;
+  STATE.answered = true;
+
+  const allBtns = document.querySelectorAll('.opt-btn');
+  allBtns.forEach(b => b.disabled = true);
+
+  const isCorrect = chosen === correct;
+  if (isCorrect) {
+    btn.classList.add('correct');
+    STATE.correctCount++;
+  } else {
+    btn.classList.add('wrong');
+    STATE.wrongCount++;
+    // Highlight correct
+    allBtns.forEach(b => {
+      if (b.querySelector('span:last-child').textContent.trim() === correct) {
+        b.classList.add('correct');
+      }
+    });
+    STATE.rounds[STATE.currentRound].wrong.push({
+      q: STATE.questions[STATE.currentQ].question,
+      correct,
+      chosen
+    });
+  }
+
+  // Look up IPA + Vietnamese for the correct word
+  const wordData = VOCAB.find(v => v.w === correct) || {};
+  const ipaHtml = wordData.ipa ? `<div class="wd-ipa">${wordData.ipa}</div>` : '';
+  const viHtml = wordData.vi ? `<span class="wd-vi">🇻🇳 ${wordData.vi}</span>` : '';
+  const posHtml = wordData.pos ? `<span class="wd-pos">${wordData.pos}</span>` : '';
+  const q = STATE.questions[STATE.currentQ];
+
+  const fb = document.getElementById('feedbackBox');
+  fb.className = 'feedback-box show' + (isCorrect ? '' : ' wrong-fb');
+  fb.innerHTML = `
+    <div style="margin-bottom:10px;font-size:14px;font-weight:600">
+      ${isCorrect
+        ? '✅ <span style="color:var(--accent2)">Chính xác!</span>'
+        : `❌ <span style="color:var(--danger)">Sai rồi!</span> Đáp án đúng là:`}
+    </div>
+    <div class="word-detail">
+      <div class="wd-left">
+        <div class="wd-word">${correct} ${posHtml}</div>
+        ${ipaHtml}
+        ${viHtml}
+        <div class="wd-note">${q.explanation}</div>
+      </div>
+    </div>`;
+
+  document.getElementById('nextBtn').classList.add('show');
+  updateProgress(STATE.currentQ + 1);
+}
+
+function nextQuestion() {
+  STATE.currentQ++;
+  if (STATE.currentQ >= 20) {
+    showRoundResult();
+  } else {
+    showQuestion();
+  }
+}
+
+function showRoundResult() {
+  const r = STATE.currentRound;
+  STATE.rounds[r].done = true;
+  STATE.rounds[r].score = STATE.correctCount;
+
+  const score = STATE.correctCount;
+  const pct = Math.round(score / 20 * 100);
+  const emoji = pct >= 90 ? '🏆' : pct >= 70 ? '🎉' : pct >= 50 ? '💪' : '📖';
+  const msg = pct >= 90 ? 'Xuất sắc!' : pct >= 70 ? 'Rất tốt!' : pct >= 50 ? 'Cố lên nhé!' : 'Ôn lại nhé!';
+
+  const wrongItems = STATE.rounds[r].wrong.slice(-5).map(w =>
+    `<div class="review-item">
+      <div style="font-size:12px;color:var(--muted)">${w.q.substring(0,80)}...</div>
+      <div class="ri-answer">✓ Đúng: <strong>${w.correct}</strong> &nbsp;|&nbsp; Bạn chọn: <span style="color:var(--danger)">${w.chosen}</span></div>
+    </div>`
+  ).join('');
+
+  const nextRound = STATE.rounds.findIndex(rr => !rr.done);
+
+  showScreen('resultScreen');
+  document.getElementById('resultScreen').innerHTML = `
+    <div class="result-card">
+      <span class="result-emoji">${emoji}</span>
+      <div class="result-title">${msg} — Vòng ${r+1} hoàn thành!</div>
+      <div class="result-score-big">${score}/20</div>
+      <div class="result-score-label">${pct}% chính xác</div>
+      <div class="result-breakdown">
+        <div class="rb-item"><div class="rb-val g">${score}</div><div class="rb-lbl">Câu đúng ✅</div></div>
+        <div class="rb-item"><div class="rb-val r">${20-score}</div><div class="rb-lbl">Câu sai ❌</div></div>
+      </div>
+      ${STATE.rounds[r].wrong.length > 0 ? `
+        <div class="review-list">
+          <div class="review-title">⚠️ Những từ cần ôn lại:</div>
+          ${wrongItems}
+        </div>` : '<div style="color:var(--accent2);font-weight:700;margin-bottom:24px">🌟 Perfect round! Không có câu sai!</div>'}
+      <div class="result-btns">
+        <button class="btn-secondary" onclick="startRound(${r})">🔄 Làm lại vòng này</button>
+        ${nextRound !== -1
+          ? `<button class="btn-primary" onclick="startRound(${nextRound})">Vòng ${nextRound+1} →</button>`
+          : `<button class="btn-primary" onclick="showFinalResult()">🏆 Kết quả tổng</button>`}
+      </div>
+      <div style="margin-top:12px">
+        <button class="btn-secondary" onclick="goHome()">🏠 Trang chủ</button>
+      </div>
+    </div>`;
+
+  updateHomeStats();
+}
+
+function showFinalResult() {
+  const totalCorrect = STATE.rounds.reduce((s, r) => s + r.score, 0);
+  const totalDone = STATE.rounds.filter(r => r.done).length * 20;
+  const pct = totalDone > 0 ? Math.round(totalCorrect / totalDone * 100) : 0;
+  const stars = pct >= 90 ? '⭐⭐⭐' : pct >= 70 ? '⭐⭐' : '⭐';
+
+  showScreen('resultScreen');
+  document.getElementById('resultScreen').innerHTML = `
+    <div class="result-card">
+      <div class="final-stars">${stars}</div>
+      <div class="result-title" style="font-size:24px">Kết quả tổng — 200 Câu</div>
+      <div class="result-score-big">${totalCorrect}/200</div>
+      <div class="result-score-label">${pct}% chính xác toàn bộ</div>
+      <div class="medal-row">
+        ${pct >= 90 ? '<span class="medal gold">🥇 Band 7.5 Ready!</span>' :
+          pct >= 70 ? '<span class="medal silver">🥈 Tiến bộ rõ rệt!</span>' :
+          '<span class="medal">📚 Cần ôn thêm</span>'}
+      </div>
+      <div class="result-breakdown" style="grid-template-columns:repeat(3,1fr)">
+        <div class="rb-item"><div class="rb-val g">${STATE.rounds.filter(r=>r.done).length}</div><div class="rb-lbl">Vòng đã làm</div></div>
+        <div class="rb-item"><div class="rb-val g">${totalCorrect}</div><div class="rb-lbl">Câu đúng</div></div>
+        <div class="rb-item"><div class="rb-val r">${totalDone - totalCorrect}</div><div class="rb-lbl">Câu sai</div></div>
+      </div>
+      <div class="result-btns">
+        <button class="btn-primary" onclick="resetAll()">🔄 Làm lại từ đầu</button>
+        <button class="btn-secondary" onclick="goHome()">🏠 Trang chủ</button>
+      </div>
+    </div>`;
+}
+
+function goHome() {
+  updateHomeStats();
+  renderRoundsGrid();
+  showScreen('homeScreen');
+}
+
+function resetAll() {
+  STATE.rounds.forEach(r => { r.done = false; r.score = 0; r.wrong = []; });
+  STATE.currentRound = 0;
+  goHome();
+}
+
+// ── INIT ──
+updateHomeStats();
+renderRoundsGrid();
+</script>
+</body>
+</html>
